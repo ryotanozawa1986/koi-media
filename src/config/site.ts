@@ -12,6 +12,8 @@ export const site = {
   locale: 'ja_JP',
   postsPerPage: 6,
   editorName: 'koi-media編集部',
+  /** お問い合わせ先メールアドレス。お問い合わせ・プライバシーポリシー・サイトについて・フッターが使う。 */
+  contactEmail: 'info@koi-love.net',
   defaultOgImage: '/og-default.webp',
   /** GA4 Measurement ID。本番ビルドの共通レイアウトだけが読み込む。 */
   gaMeasurementId: 'G-3N657LSB8J',

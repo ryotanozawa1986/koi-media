@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
 import { webPageLd } from '../lib/seo';
 
 const title = 'お問い合わせ';
@@ -17,8 +18,15 @@ const crumbs = [
     <header class="page-hero">
       <p class="eyebrow">CONTACT</p>
       <h1>{title}</h1>
-      <p class="lead">koi-mediaへのご意見・ご連絡についてのご案内です。お問い合わせの受付方法は現在準備を進めており、整い次第このページでご案内いたします。</p>
+      <p class="lead">koi-mediaへのご意見・ご連絡についてのご案内です。お問い合わせは、下記のメールアドレスで受け付けています。</p>
     </header>
+    <h2>お問い合わせ先</h2>
+    <p>
+      メールアドレス：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+    </p>
+    <p>
+      内容を確認のうえ、必要に応じてご返信いたします。お返事までにお時間をいただく場合や、内容によってはお答えできない場合がありますので、あらかじめご了承ください。
+    </p>
     <h2>お受けしているお問い合わせ</h2>
     <ul>
       <li>記事内容の誤りや出典の不備についてのご指摘</li>

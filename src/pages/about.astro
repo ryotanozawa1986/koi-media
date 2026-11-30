@@ -94,7 +94,7 @@ const aboutLd = {
         </tr>
         <tr>
           <th scope="row">お問い合わせ</th>
-          <td><a href="/contact/">お問い合わせページ</a>をご覧ください。</td>
+          <td><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a><br />（詳しくは<a href="/contact/">お問い合わせページ</a>をご覧ください）</td>
         </tr>
       </tbody>
     </table>
