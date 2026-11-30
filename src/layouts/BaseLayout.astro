@@ -68,7 +68,7 @@ gtag('config', ${JSON.stringify(site.gaMeasurementId)});`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#f6f1ea" />
     <meta property="og:locale" content={site.locale} />
     <meta property="og:site_name" content={site.name} />

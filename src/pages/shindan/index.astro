@@ -54,7 +54,7 @@ const faq = [
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[webPageLd(title, description, '/shindan/'), faqLd(faq)]}>
+<BaseLayout title={title} description={description} noindex jsonLd={[webPageLd(title, description, '/shindan/'), faqLd(faq)]}>
   <div class="wrap">
     <Breadcrumbs items={crumbs} />
     <header class="page-hero">
