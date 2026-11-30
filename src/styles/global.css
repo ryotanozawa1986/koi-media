@@ -693,3 +693,28 @@ a { color: inherit; }
     animation: none !important;
   }
 }
+
+.about-table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.about-table th,
+.about-table td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.about-table th {
+  width: 9em;
+  color: var(--ink-soft);
+  font-weight: 600;
+  background: var(--paper-2);
+}
+.shindan-cta {
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}

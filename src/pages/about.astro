@@ -1,43 +1,105 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { categories } from '../data/categories';
 import { site } from '../config/site';
-import { webPageLd } from '../lib/seo';
+import { absoluteUrl, categoryPath } from '../lib/paths';
 
-const title = '編集部';
-const description = 'koi-media編集部の方針です。恋愛と占いを、占術ごとに分け、断定しない解説として公開しています。';
+const title = `${site.name}について`;
+const description =
+  'koi-mediaは、東洋・西洋の占術や夢占い、動物占いを通して、恋愛のヒントを届けるウェブメディアです。編集方針、取り扱う占術、運営者についてご紹介します。';
+const operator = '株式会社ギミックプラス';
 const crumbs = [
   { name: 'ホーム', href: '/' },
   { name: title, href: '/about/' },
 ];
+const aboutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: absoluteUrl('/about/'),
+  inLanguage: 'ja',
+  isPartOf: { '@type': 'WebSite', name: site.name, url: absoluteUrl('/') },
+  publisher: { '@type': 'Organization', name: operator },
+};
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[webPageLd(title, description, '/about/')]}>
+<BaseLayout title={title} description={description} jsonLd={[aboutLd]}>
   <div class="wrap static-copy">
     <Breadcrumbs items={crumbs} />
     <header class="page-hero">
-      <p class="eyebrow">編集部</p>
-      <h1>{site.editorName}</h1>
-      <p class="lead">{description}</p>
+      <p class="eyebrow">ABOUT</p>
+      <h1>{title}</h1>
+      <p class="lead">恋愛と占いを、もっと身近に、もっとやさしく。占いを「答え」ではなく「ヒント」として楽しむためのメディアです。</p>
     </header>
-    <h2>このメディアについて</h2>
+
+    <h2>{site.name}とは</h2>
     <p>
-      {site.name}は、恋愛と占いを一つの読み物として届けるウェブメディアです。四柱推命、六星占術、九星気学、星座占い、タロット、数秘術、動物占い、血液型を、それぞれ独立したカテゴリに分けています。
+      {site.name}は、恋愛と占いをテーマにしたウェブメディアです。四柱推命・六星占術・九星気学といった東洋の占術から、星座占い・タロット・数秘術などの西洋の占術、そして夢占いや動物占い、血液型占いまで、さまざまな占いを「恋愛」という切り口で読み解いています。
     </p>
-    <h2>編集方針</h2>
+    <p>
+      好きな人との相性が気になるとき、恋がなかなか進まないとき、自分の恋愛の傾向を知りたいとき。占いは、自分の気持ちや相手との関係を見つめ直すきっかけになります。{site.name}では、そうした場面で役立つ考え方や読み方を、初めての方にもわかりやすい言葉でお届けします。
+    </p>
+
+    <h2>大切にしていること</h2>
+    <p>
+      占いは、未来を言い当てるものではなく、自分を知り、前向きに行動するためのヒントとして楽しむもの。私たちはそう考えています。記事を作るうえで、次のことを大切にしています。
+    </p>
     <ul>
-      <li>占術の用語は、その占術のページで意味が分かるように書く。</li>
-      <li>相性や将来を、一つの答えに断定しない。</li>
-      <li>記事の末尾に、参照した出典を置く。</li>
-      <li>血液型と性格のように、科学的な根拠がない話は、娯楽・文化として区別する。</li>
-      <li>医療、法律、お金の判断につながる書き方はしない。</li>
+      <li><strong>わかりやすく伝える</strong>：専門用語には説明を添え、その占術を知らない方でも読み進められるように書いています。</li>
+      <li><strong>断定しない</strong>：相性や将来をひとつの答えに決めつけず、いくつかの読み方や向き合い方を紹介します。</li>
+      <li><strong>占術ごとの考え方を尊重する</strong>：それぞれの占いが持つ成り立ちや考え方を踏まえ、混同しないように解説します。</li>
+      <li><strong>科学的な事実と区別する</strong>：血液型と性格の関係のように、科学的な根拠が確認されていない話は、文化や娯楽として紹介します。</li>
+      <li><strong>内容を見直す</strong>：誤りや古くなった情報に気づいた場合は、記事を更新します。</li>
     </ul>
-    <h2>占いの扱い</h2>
+
+    <h2>占いとの付き合い方</h2>
     <p>
-      掲載している占いは娯楽です。生まれた日から気質や時期の「語られ方」を知るためのもので、交際するかどうかを決める根拠にはしません。個人の鑑定結果そのものは、記事には書きません。
+      当サイトの占いに関する情報は、エンターテインメントとしてお楽しみいただくためのものです。科学的な根拠にもとづく助言や、個人の鑑定結果ではありません。交際や結婚などの大切な決断は、ご自身の気持ちと、相手との対話を何より大切にしてください。
     </p>
     <p>
-      ご連絡は<a href="/contact/">お問い合わせ</a>へ。データの扱いは<a href="/privacy/">プライバシーポリシー</a>にまとめています。
+      また、健康・法律・お金に関わるお悩みは、それぞれの専門家にご相談ください。
+    </p>
+
+    <h2>取り扱っている占い</h2>
+    <p>各カテゴリでは、占術の基本と恋愛での読み方を解説し、関連する記事をまとめています。</p>
+    <ul>
+      {
+        categories.map((category) => (
+          <li>
+            <a href={categoryPath(category.id)}>{category.name}</a>：{category.lead}
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      生年月日から恋愛傾向や相性を調べられる<a href="/shindan/">恋愛診断・相性診断</a>も準備を進めています。
+    </p>
+
+    <h2>運営者</h2>
+    <table class="about-table">
+      <tbody>
+        <tr>
+          <th scope="row">サイト名</th>
+          <td>{site.name}（{site.tagline}）</td>
+        </tr>
+        <tr>
+          <th scope="row">URL</th>
+          <td><a href="/">{site.url}</a></td>
+        </tr>
+        <tr>
+          <th scope="row">運営</th>
+          <td>{operator}</td>
+        </tr>
+        <tr>
+          <th scope="row">お問い合わせ</th>
+          <td><a href="/contact/">お問い合わせページ</a>をご覧ください。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      個人情報の取り扱いについては<a href="/privacy/">プライバシーポリシー</a>をご確認ください。
     </p>
   </div>
 </BaseLayout>

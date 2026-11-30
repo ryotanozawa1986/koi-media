@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { webPageLd } from '../lib/seo';
 
 const title = 'お問い合わせ';
-const description = 'koi-mediaへのお問い合わせページです。連絡先のメールアドレスは、決まり次第ここに記載します。';
+const description = 'koi-mediaへのお問い合わせについてのご案内です。記事内容の誤りのご指摘、プライバシーに関するご質問、掲載・広告に関するご相談を受け付けています。';
 const crumbs = [
   { name: 'ホーム', href: '/' },
   { name: title, href: '/contact/' },
@@ -15,22 +15,22 @@ const crumbs = [
   <div class="wrap static-copy">
     <Breadcrumbs items={crumbs} />
     <header class="page-hero">
-      <p class="eyebrow">コンタクト</p>
+      <p class="eyebrow">CONTACT</p>
       <h1>{title}</h1>
-      <p class="lead">掲載内容についての連絡窓口です。連絡先のメールアドレスは、決まり次第このページへ記載します。</p>
+      <p class="lead">koi-mediaへのご意見・ご連絡についてのご案内です。お問い合わせの受付方法は現在準備を進めており、整い次第このページでご案内いたします。</p>
     </header>
-    <h2>受け付ける内容</h2>
+    <h2>お受けしているお問い合わせ</h2>
     <ul>
-      <li>記事の誤り、出典の不備についての指摘</li>
-      <li>プライバシーに関する問い合わせ</li>
-      <li>メディア掲載や広告枠についての連絡</li>
+      <li>記事内容の誤りや出典の不備についてのご指摘</li>
+      <li>プライバシー・個人情報の取り扱いに関するご質問</li>
+      <li>メディア掲載、広告、タイアップに関するご相談</li>
     </ul>
-    <h2>受け付けない内容</h2>
+    <h2>お受けできないご相談</h2>
     <p>
-      個人の鑑定依頼、交際の判断、医療・法律・お金の相談には答えられません。占いの記事は娯楽であり、個別の運勢をこの窓口で出すことはありません。
+      個別の鑑定のご依頼や、交際・結婚に関するご判断、健康・法律・お金に関するご相談にはお答えできません。当サイトの占いはエンターテインメントとしてお楽しみいただくもので、個別の運勢をお伝えすることはしておりません。あらかじめご了承ください。
     </p>
     <p>
-      編集方針は<a href="/about/">編集部</a>、データの扱いは<a href="/privacy/">プライバシーポリシー</a>を見てください。
+      サイトの編集方針や運営者については<a href="/about/">サイトについて</a>、個人情報の取り扱いについては<a href="/privacy/">プライバシーポリシー</a>をご覧ください。
     </p>
   </div>
 </BaseLayout>

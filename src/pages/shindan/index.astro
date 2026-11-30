@@ -1,51 +1,131 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ShindanTool from '../../components/shindan/ShindanTool.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import { categories } from '../../data/categories';
+import { articlesInCategory, getPublishedArticles } from '../../lib/articles';
 import { categoryPath } from '../../lib/paths';
-import { webPageLd } from '../../lib/seo';
+import { faqLd, webPageLd } from '../../lib/seo';
 
 const title = '恋愛診断・相性診断';
 const description =
-  '出生日から四柱推命、六星占術、九星気学の型と相性を読む診断を準備しています。結果の解説は占術ごとのページに分けて公開します。';
+  '生年月日から恋愛タイプや二人の相性を占う、koi-mediaの恋愛診断・相性診断のご案内です。診断は近日公開予定。公開までは、占術ごとの恋愛ガイドや新着記事をお楽しみください。';
 const crumbs = [
   { name: 'ホーム', href: '/' },
   { name: '診断', href: '/shindan/' },
 ];
+
+const articles = await getPublishedArticles();
+const latest = articles.slice(0, 6);
+
+const tools = [
+  {
+    name: '恋愛タイプ診断',
+    body: 'あなたの生年月日から、恋をしたときの気持ちの動き方や、惹かれやすい相手のタイプを読み解きます。四柱推命・六星占術・九星気学など、複数の占術の視点から恋愛傾向をご紹介する予定です。',
+  },
+  {
+    name: '相性診断',
+    body: '二人の生年月日から、自然と息が合うところと、すれ違いやすいところを占います。相性の「良い・悪い」だけでなく、二人がもっと心地よく過ごすためのヒントをお届けします。',
+  },
+  {
+    name: '恋愛運・タイミング診断',
+    body: '九星気学や六星占術の考え方をもとに、恋が動きやすい時期や、落ち着いて過ごしたい時期を読み解きます。告白やアプローチのタイミングを考えるヒントにどうぞ。',
+  },
+];
+
+const faq = [
+  {
+    q: '恋愛診断・相性診断はいつ公開されますか？',
+    a: '現在、公開に向けて準備を進めています。公開時期が決まりましたら、このページでお知らせします。それまでは、占術ごとの恋愛ガイドや記事をお楽しみください。',
+  },
+  {
+    q: '出生時刻がわからなくても診断できますか？',
+    a: '生年月日だけで楽しめる診断を中心に準備しています。四柱推命のように出生時刻を使う占術でも、時刻がわからない場合は年・月・日の範囲で読めるようにする予定です。',
+  },
+  {
+    q: '診断の前に、自分のタイプを調べる方法はありますか？',
+    a: '各占術のガイドページで、運命星や本命星、星座、ライフパスナンバーなどの調べ方と、恋愛での読み方を解説しています。気になる占術から読んでみてください。',
+  },
+  {
+    q: '診断結果はどのくらい当たりますか？',
+    a: '診断はエンターテインメントとしてお楽しみいただくものです。結果は恋愛を考えるヒントのひとつとして受け止め、大切な決断はご自身の気持ちと相手との対話を大事にしてください。',
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[webPageLd(title, description, '/shindan/')]}>
+<BaseLayout title={title} description={description} jsonLd={[webPageLd(title, description, '/shindan/'), faqLd(faq)]}>
   <div class="wrap">
     <Breadcrumbs items={crumbs} />
     <header class="page-hero">
-      <p class="eyebrow">診断</p>
+      <p class="eyebrow">SHINDAN</p>
       <h1>{title}</h1>
-      <p class="lead">{description}</p>
+      <p class="lead">
+        生年月日から、あなたの恋愛タイプや気になる人との相性を占う診断を準備しています。公開まで、もう少しだけお待ちください。
+      </p>
     </header>
-    <div class="tool-grid">
-      <section class="tool-card">
-        <p class="soon">準備中</p>
-        <h2>恋愛診断</h2>
-        <p>一人の生年月日から、恋での気質と動きやすい時期の型を出します。</p>
-      </section>
-      <section class="tool-card">
-        <p class="soon">準備中</p>
-        <h2>相性診断</h2>
-        <p>二人の生年月日から、間合いが合いやすい点と、すれ違いやすい点を分けて出します。</p>
-      </section>
-      <section class="tool-card">
-        <p class="soon">解説ページ</p>
-        <h2>型ごとの記事</h2>
-        <p>六星は /rokusei/タイプid/、九星は /kyusei/星のid/ に、静的な解説ページを追加できます。</p>
-      </section>
+
+    <section class="section" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <h2 id="tools-heading">近日公開の診断</h2>
+        <p>公開時期はこのページでお知らせします。</p>
+      </div>
+      <div class="tool-grid">
+        {
+          tools.map((tool) => (
+            <section class="tool-card">
+              <p class="soon">近日公開</p>
+              <h2>{tool.name}</h2>
+              <p>{tool.body}</p>
+            </section>
+          ))
+        }
+      </div>
+      <p class="note">
+        診断はすべて、エンターテインメントとして楽しんでいただくためのものです。結果は恋愛を考えるヒントのひとつとしてご覧ください。
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <h2 id="guide-heading">占術ガイドで、ひと足先に恋愛傾向を知る</h2>
+      </div>
+      <p class="shindan-cta">診断の公開前でも、各占術のガイドで自分の星やタイプの調べ方と、恋愛での読み方を確認できます。</p>
+      <div class="panel-grid">
+        {
+          categories.map((category) => {
+            const newest = articlesInCategory(articles, category.id)[0];
+            return (
+              <a class="panel" href={categoryPath(category.id)}>
+                <h3>{category.name}</h3>
+                <p class="lead clamp-3">{category.lead}</p>
+                {newest && <p class="latest clamp-2">{newest.data.title}</p>}
+                <span class="more">解説を見る</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    {
+      latest.length > 0 && (
+        <section class="section" aria-labelledby="latest-heading">
+          <div class="section-head">
+            <h2 id="latest-heading">新着の恋愛占い記事</h2>
+            <a href="/articles/">記事一覧へ</a>
+          </div>
+          <div class="card-grid cols-3">
+            {latest.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="static-copy">
+      <FaqList items={faq} />
     </div>
-    <ShindanTool />
-    <p class="note">
-      診断の前提になる読み方は、
-      <a href={categoryPath('shichu-suimei')}>四柱推命</a>、
-      <a href={categoryPath('rokusei-senjutsu')}>六星占術</a>、
-      <a href={categoryPath('kyusei-kigaku')}>九星気学</a>
-      のガイドにまとめています。結果は娯楽であり、交際の判断には使いません。
-    </p>
   </div>
 </BaseLayout>
