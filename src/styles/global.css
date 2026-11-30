@@ -387,6 +387,19 @@ a { color: inherit; }
 }
 
 .pillar { max-width: 42rem; }
+.guide { margin-top: 2.6rem; }
+.guide h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.guide h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.guide p { margin: 0.8rem 0; }
 .pillar p,
 .static-copy p { margin: 0.9rem 0; }
 

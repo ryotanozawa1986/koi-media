@@ -7,6 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from './AdSlot.astro';
 import ArticleCard from './ArticleCard.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import FaqList from './FaqList.astro';
+import type { CategoryGuide } from '../data/category-guides';
 import Pagination from './Pagination.astro';
 
 interface Props {
@@ -23,6 +25,8 @@ interface Props {
   emptyMessage: string;
   jsonLd?: Record<string, unknown>[];
   currentCategoryId?: string;
+  /** カテゴリの1ページ目だけに出す長文ガイドとFAQ。 */
+  guide?: CategoryGuide;
 }
 
 const {
@@ -39,6 +43,7 @@ const {
   emptyMessage,
   jsonLd = [],
   currentCategoryId,
+  guide,
 } = Astro.props;
 
 const pageTitle = page > 1 ? `${title}（${page}ページ目）` : title;
@@ -85,6 +90,29 @@ const next = page < totalPages ? hrefForPage(basePath, page + 1) : undefined;
         )
       }
       <Pagination page={page} totalPages={totalPages} basePath={basePath} />
+      {
+        guide && (
+          <article class="guide pillar" aria-label={`${title}の解説`}>
+            {guide.sections.map((section) => (
+              <section>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+                {section.subsections?.map((sub) => (
+                  <>
+                    <h3>{sub.heading}</h3>
+                    {sub.paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </>
+                ))}
+              </section>
+            ))}
+          </article>
+        )
+      }
+      {guide && <FaqList items={guide.faq} />}
     </div>
     <aside class="side-sticky">
       <AdSlot name="list-sidebar" />

@@ -1,3 +1,5 @@
+import { categoryGuides } from './category-guides';
+
 export interface CategoryDef {
   id: string;
   name: string;
@@ -97,6 +99,18 @@ export const categories: CategoryDef[] = [
     ],
   },
   {
+    id: 'yume-uranai',
+    name: '夢占い',
+    description:
+      '夢占いで、好きな人や元恋人が出てくる夢、告白やキスの夢が表す気持ちを解説します。夢を未来の予言ではなく、心を振り返る手がかりとして扱います。',
+    lead: '夢に出てきた人や場面、残った気持ちから、いまの恋心を読み解きます。',
+    paragraphs: [
+      '夢占いは、眠っているあいだに見た夢の人物や出来事、そのとき感じた気持ちから、いまの心の状態を読み解く占いです。生年月日を使わず、見た夢そのものを手がかりにします。',
+      '恋愛では、好きな人や元恋人が出てくる夢、告白や結婚式の夢などが、期待や不安の表れとしてよく話題になります。このカテゴリでは、夢を未来の予言としてではなく、自分の気持ちを振り返るヒントとして扱います。',
+      '同じモチーフの夢でも、夢の中の感情や、その人が自分にとってどんな存在かで読み方は変わります。記事では、よく語られる解釈と、自分で読み解くときの考え方を分けて書きます。',
+    ],
+  },
+  {
     id: 'ketsuekigata',
     name: '血液型',
     description:
@@ -145,3 +159,16 @@ function assertCategories(list: CategoryDef[]): void {
 }
 
 assertCategories(categories);
+
+for (const category of categories) {
+  const guide = categoryGuides[category.id];
+  if (!guide) {
+    throw new Error(`カテゴリ ${category.id} のガイドが src/data/category-guides.ts にありません`);
+  }
+  if (guide.sections.length < 3) {
+    throw new Error(`カテゴリ ${category.id} のガイドは3セクション以上にしてください`);
+  }
+  if (guide.faq.length < 3 || guide.faq.some((item) => !item.q.trim() || !item.a.trim())) {
+    throw new Error(`カテゴリ ${category.id} の FAQ は、質問と答えのそろった項目を3つ以上にしてください`);
+  }
+}
