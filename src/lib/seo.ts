@@ -3,15 +3,26 @@ import type { Article } from './articles';
 import { absoluteUrl, type Crumb } from './paths';
 
 export function breadcrumbLd(crumbs: Crumb[]): Record<string, unknown> {
+  // Google Search Console は item が URL 文字列だと「名前のないアイテム」と判定することがある。
+  // Schema.org どおり item を WebPage（@id と name を持つオブジェクト）にする。
+  const items = crumbs.filter((crumb) => crumb.name.trim().length > 0);
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((crumb, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: crumb.name,
-      item: absoluteUrl(crumb.href),
-    })),
+    itemListElement: items.map((crumb, index) => {
+      const name = crumb.name.trim();
+      const url = absoluteUrl(crumb.href);
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: {
+          '@type': 'WebPage',
+          '@id': url,
+          name,
+        },
+      };
+    }),
   };
 }
 

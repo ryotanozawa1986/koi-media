@@ -42,10 +42,33 @@ const pageTitle = title === site.name ? `${site.name}｜${site.tagline}` : `${ti
 const canonical = absoluteUrl(Astro.url.pathname);
 const imageUrl = absoluteUrl(image);
 const modified = updatedAt ?? publishedAt;
-const gtagSnippet = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', ${JSON.stringify(site.gaMeasurementId)});`;
+const gaId = site.gaMeasurementId;
+// クエリ ?ga_optout=1 で計測除外を保存し、以降 gtag を読み込まない。?ga_optout=0 で解除。
+const gaSnippet = `(function(){
+  var id = ${JSON.stringify(gaId)};
+  var key = 'ga_optout';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get(key) === '1') {
+      localStorage.setItem(key, '1');
+    } else if (params.get(key) === '0') {
+      localStorage.removeItem(key);
+    }
+    if (localStorage.getItem(key) === '1') {
+      window['ga-disable-' + id] = true;
+      return;
+    }
+  } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', id);
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(s);
+})();`;
 ---
 
 <!doctype html>
@@ -53,18 +76,7 @@ gtag('config', ${JSON.stringify(site.gaMeasurementId)});`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {
-      import.meta.env.PROD && (
-        <>
-          <script
-            is:inline
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${site.gaMeasurementId}`}
-          ></script>
-          <script is:inline set:html={gtagSnippet}></script>
-        </>
-      )
-    }
+    {import.meta.env.PROD && <script is:inline set:html={gaSnippet}></script>}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
