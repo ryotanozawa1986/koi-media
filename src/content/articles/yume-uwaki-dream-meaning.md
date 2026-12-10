@@ -108,4 +108,4 @@ faq:
 - シーンより、夢の中と目覚めたときの気持ちが読み解きの手がかりになる
 - 相手を疑うのではなく、夢の奥にある気持ちを素直に伝えるきっかけにする
 
-好きな人や元恋人が出てくる夢については、[好きな人の夢の意味とは？夢占いで読むシーン別の心理](/articles/yume-sukinahito-dream-meaning/)と[元彼の夢の意味とは？夢占いで読む心理とシーン別の解釈](/articles/yume-motokare-dream-meaning/)もあわせて読んでみてください。夢とは別の角度から二人の関係を見たいときは、[12星座の恋愛相性とは？火・地・風・水のエレメントで見る組み合わせ](/articles/seiza-element-love-compatibility/)も参考になります。
+好きな人や元恋人が出てくる夢については、[好きな人の夢の意味とは？夢占いで読むシーン別の心理](/articles/yume-sukinahito-dream-meaning/)と[元彼の夢の意味とは？夢占いで読む心理とシーン別の解釈](/articles/yume-motokare-dream-meaning/)もあわせて読んでみてください。彼氏と別れる・振られる夢を見たときは、[彼氏と別れる夢の意味とは？夢占いで読む心理と振られる夢・シーン別の解釈](/articles/yume-wakareru-dream-meaning/)も参考になります。夢とは別の角度から二人の関係を見たいときは、[12星座の恋愛相性とは？火・地・風・水のエレメントで見る組み合わせ](/articles/seiza-element-love-compatibility/)も参考になります。
