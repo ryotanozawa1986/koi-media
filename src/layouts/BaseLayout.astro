@@ -44,6 +44,9 @@ const imageUrl = absoluteUrl(image);
 const modified = updatedAt ?? publishedAt;
 const gaId = site.gaMeasurementId;
 // クエリ ?ga_optout=1 で計測除外を保存し、以降 gtag を読み込まない。?ga_optout=0 で解除。
+// 自動操作のブラウザ（navigator.webdriver やヘッドレス Chrome・Lighthouse など）では gtag を読み込まない。
+// 通常のブラウザの閲覧者には影響しない。
+// 外部のアフィリエイトリンクのクリックは、gtag イベント affiliate_click として送る。
 const gaSnippet = `(function(){
   var id = ${JSON.stringify(gaId)};
   var key = 'ga_optout';
@@ -59,6 +62,13 @@ const gaSnippet = `(function(){
       return;
     }
   } catch (e) {}
+  try {
+    var ua = navigator.userAgent || '';
+    if (navigator.webdriver === true || /HeadlessChrome|PhantomJS|Lighthouse|Chrome-Lighthouse|PTST/i.test(ua)) {
+      window['ga-disable-' + id] = true;
+      return;
+    }
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
@@ -68,6 +78,46 @@ const gaSnippet = `(function(){
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
   document.head.appendChild(s);
+
+  // アフィリエイトリンクのクリック計測（A8.net、afb、バリューコマース、アクセストレード、もしもアフィリエイト、
+  // 楽天、Amazon などのドメイン、または rel="sponsored" の外部リンク）
+  var affiliateHosts = [
+    'a8.net', 'afi-b.com', 'valuecommerce.com', 'ck.jp.ap.valuecommerce.com', 'accesstrade.net',
+    'moshimo.com', 'af.moshimo.com', 'felmat.net', 'linksynergy.com', 'rakuten.co.jp',
+    'amazon.co.jp', 'amzn.to', 'amzn.asia', 'dmm.co.jp', 'rentracks.jp', 'i-mobile.co.jp',
+    'tg-affiliate.jp', 'adingo.jp', 'janet.jp'
+  ];
+  function isAffiliateHost(host) {
+    for (var i = 0; i < affiliateHosts.length; i++) {
+      var h = affiliateHosts[i];
+      if (host === h || host.slice(-h.length - 1) === '.' + h) return true;
+    }
+    return false;
+  }
+  function trackAffiliate(e) {
+    try {
+      var el = e.target;
+      while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentElement;
+      if (!el || el.tagName !== 'A' || !el.href) return;
+      var url = new URL(el.href, window.location.href);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+      if (url.hostname === window.location.hostname) return;
+      var rel = (el.getAttribute('rel') || '').toLowerCase().split(' ');
+      var host = url.hostname.toLowerCase();
+      if (rel.indexOf('sponsored') === -1 && !isAffiliateHost(host)) return;
+      var parts = window.location.pathname.split('/');
+      var slug = parts[1] === 'articles' && parts[2] ? parts[2] : '';
+      gtag('event', 'affiliate_click', {
+        link_url: url.href.slice(0, 500),
+        link_domain: host,
+        page_path: window.location.pathname,
+        article_slug: slug,
+        transport_type: 'beacon'
+      });
+    } catch (err) {}
+  }
+  document.addEventListener('click', trackAffiliate, true);
+  document.addEventListener('auxclick', trackAffiliate, true);
 })();`;
 ---
 
