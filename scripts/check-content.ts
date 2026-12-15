@@ -12,7 +12,7 @@ const articlesDir = path.join(root, 'src/content/articles');
 const errors: string[] = [];
 
 const forbiddenPublicText: { label: string; pattern: RegExp }[] = [
-  { label: '運営会社の名称', pattern: /ギミックプラス|Gimmick|gm-plus/i },
+  { label: '会社の法人名（株式会社・有限会社・合同会社、運営会社の名称）', pattern: /株式会社|有限会社|合同会社|ギミックプラス|Gimmick|gm-plus/i },
   { label: '運営者向けのメモ', pattern: /野澤|TODO|FIXME|運営メモ|作業メモ|運営者向け|編集メモ/ },
   { label: '予定の告知', pattern: /近日公開|準備中|今後追加|追加予定|公開予定|順次公開/ },
   { label: 'ダミー・仮の文', pattern: /ダミー|プレースホルダ|ここに.{0,12}(入れる|記載|書く)|example\.com|lorem ipsum/i },
