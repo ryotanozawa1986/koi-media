@@ -1,9 +1,9 @@
 ---
 import type { Article } from '../lib/articles';
-import { isSampleArticle } from '../lib/articles';
 import { getCategory } from '../lib/categories';
 import { formatDate, isoDate } from '../lib/format';
 import { articlePath } from '../lib/paths';
+import CategoryIcon from './CategoryIcon.astro';
 
 interface Props {
   article: Article;
@@ -24,10 +24,12 @@ const category = getCategory(article.data.category);
       loading="lazy"
       decoding="async"
     />
-    {isSampleArticle(article.id) && <span class="badge">サンプル</span>}
   </span>
   <span class="card-body">
-    <span class="eyebrow">{category.name}</span>
+    <span class="card-chip" data-cat={category.id}>
+      <CategoryIcon id={category.id} size={15} />
+      {category.name}
+    </span>
     <Tag class="clamp-2">{article.data.title}</Tag>
     <p class="dek clamp-2">{article.data.description}</p>
     <time datetime={isoDate(article.data.publishedAt)}>{formatDate(article.data.publishedAt)}</time>

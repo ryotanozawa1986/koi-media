@@ -1,0 +1,49 @@
+---
+/**
+ * 占術ごとの手描き風アイコン（インラインSVG、外部画像なし）。
+ * 新しいカテゴリを足したときは icons に同じ id で追加する。無い id は星のアイコンになる。
+ */
+interface Props {
+  id: string;
+  size?: number;
+  class?: string;
+}
+const { id, size = 28, class: className } = Astro.props;
+
+const icons: Record<string, string> = {
+  // 四本の柱と上に昇る太陽
+  'shichu-suimei': '<circle cx="24" cy="9.5" r="4"/><path d="M9 40h30"/><rect x="10.5" y="22" width="5.5" height="18" rx="1.5"/><rect x="18.5" y="18" width="5.5" height="22" rx="1.5"/><rect x="26.5" y="22" width="5.5" height="18" rx="1.5"/><rect x="34" y="26" width="4" height="14" rx="1.5"/>',
+  // 六芒星
+  'rokusei-senjutsu': '<path d="M24 6.5 40 34H8Z"/><path d="M24 41.5 8 14h32Z"/><circle cx="24" cy="24" r="2.2" class="fill"/>',
+  // 九つの星（3×3）
+  'kyusei-kigaku': '<rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="16.5" cy="16.5" r="2.2" class="fill"/><circle cx="24" cy="16.5" r="2.2" class="fill"/><circle cx="31.5" cy="16.5" r="2.2" class="fill"/><circle cx="16.5" cy="24" r="2.2" class="fill"/><circle cx="24" cy="24" r="2.8" class="fill"/><circle cx="31.5" cy="24" r="2.2" class="fill"/><circle cx="16.5" cy="31.5" r="2.2" class="fill"/><circle cx="24" cy="31.5" r="2.2" class="fill"/><circle cx="31.5" cy="31.5" r="2.2" class="fill"/>',
+  // 星座線
+  seiza: '<path d="M9 33 18 19l10 7 9-14"/><path d="m28 26 12 6"/><circle cx="9" cy="33" r="2.6" class="fill"/><circle cx="18" cy="19" r="2.6" class="fill"/><circle cx="28" cy="26" r="2.6" class="fill"/><circle cx="37" cy="12" r="3" class="fill"/><circle cx="40" cy="32" r="2.4" class="fill"/>',
+  // タロットカード
+  tarot: '<rect x="8" y="10" width="22" height="31" rx="3.5" transform="rotate(-10 19 25)"/><rect x="18" y="7" width="22" height="31" rx="3.5" class="card"/><path class="fill" d="m29 14.5 1.9 4.6 4.9.4-3.7 3.2 1.2 4.8-4.3-2.6-4.3 2.6 1.2-4.8-3.7-3.2 4.9-.4Z"/>',
+  // 数字の7と円
+  suhijutsu: '<circle cx="24" cy="24" r="17"/><path d="M17.5 16.5h13L22.5 33"/><circle cx="24" cy="5" r="1.4" class="fill"/><circle cx="43" cy="24" r="1.4" class="fill"/><circle cx="5" cy="24" r="1.4" class="fill"/>',
+  // 肉球
+  'dobutsu-uranai': '<ellipse cx="24" cy="32" rx="9.5" ry="7.5" class="fill"/><ellipse cx="11.5" cy="22.5" rx="3.6" ry="4.8" transform="rotate(-18 11.5 22.5)" class="fill"/><ellipse cx="19.5" cy="14.5" rx="3.6" ry="5" class="fill"/><ellipse cx="28.5" cy="14.5" rx="3.6" ry="5" class="fill"/><ellipse cx="36.5" cy="22.5" rx="3.6" ry="4.8" transform="rotate(18 36.5 22.5)" class="fill"/>',
+  // 三日月と小さな星
+  'yume-uranai': '<path d="M31 7.5A17 17 0 1 0 41 33 13.5 13.5 0 0 1 31 7.5Z"/><path class="fill" d="m36.5 9 1.1 2.7 2.8.3-2.1 1.9.6 2.8-2.4-1.5-2.4 1.5.6-2.8-2.1-1.9 2.8-.3Z"/><circle cx="41" cy="22" r="1.4" class="fill"/>',
+  // しずくとハート
+  ketsuekigata: '<path d="M24 5.5S10.5 20 10.5 29.5a13.5 13.5 0 0 0 27 0C37.5 20 24 5.5 24 5.5Z"/><path class="fill" d="M24 36.5c-4.8-3.4-7-5.6-7-8.3a3.7 3.7 0 0 1 7-1.7 3.7 3.7 0 0 1 7 1.7c0 2.7-2.2 4.9-7 8.3Z"/>',
+};
+const body = icons[id] ?? '<path class="fill" d="M24 4 27.4 18.6 42 24 27.4 29.4 24 44 20.6 29.4 6 24 20.6 18.6Z"/>';
+---
+
+<svg
+  class:list={['cat-icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={body}
+/>

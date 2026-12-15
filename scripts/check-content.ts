@@ -11,6 +11,13 @@ const root = process.cwd();
 const articlesDir = path.join(root, 'src/content/articles');
 const errors: string[] = [];
 
+const forbiddenPublicText: { label: string; pattern: RegExp }[] = [
+  { label: '運営会社の名称', pattern: /ギミックプラス|Gimmick|gm-plus/i },
+  { label: '運営者向けのメモ', pattern: /野澤|TODO|FIXME|運営メモ|作業メモ|運営者向け|編集メモ/ },
+  { label: '予定の告知', pattern: /近日公開|準備中|今後追加|追加予定|公開予定|順次公開/ },
+  { label: 'ダミー・仮の文', pattern: /ダミー|プレースホルダ|ここに.{0,12}(入れる|記載|書く)|example\.com|lorem ipsum/i },
+];
+
 function report(file: string, messages: string[]): void {
   errors.push(`${file}\n${messages.map((message) => `  - ${message}`).join('\n')}`);
 }
@@ -57,6 +64,7 @@ for (const entry of fs.readdirSync(articlesDir, { withFileTypes: true })) {
     continue;
   }
   slugs.add(slug);
+  const raw = fs.readFileSync(path.join(articlesDir, entry.name), 'utf8');
 
   let parsed: matter.GrayMatterFile<string>;
   try {
@@ -102,6 +110,11 @@ for (const entry of fs.readdirSync(articlesDir, { withFileTypes: true })) {
 
   if (data.updatedAt && data.updatedAt.getTime() < data.publishedAt.getTime()) {
     extra.push('updatedAt は publishedAt より前の日付にできません');
+  }
+
+  // 読者に見える文章に、運営メモ・予定の告知・会社名・ダミー文を入れない（CONTENT_GUIDE.md 8章）
+  for (const rule of forbiddenPublicText) {
+    if (rule.pattern.test(raw)) extra.push(`公開ページに書けない表現があります（${rule.label}）。削除するか、読者向けの文章に直してください`);
   }
 
   if (extra.length > 0) {

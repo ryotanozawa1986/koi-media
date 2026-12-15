@@ -2,13 +2,16 @@
 import { categories } from '../data/categories';
 import { site } from '../config/site';
 import { categoryPath } from '../lib/paths';
+import SparkleDivider from './SparkleDivider.astro';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+  <div class="footer-deco" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div>
       <p class="footer-name">{site.name}</p>
+      <SparkleDivider />
       <p class="footer-tag">{site.tagline}</p>
       <p class="disclaimer">お問い合わせ：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
     </div>
@@ -28,7 +31,6 @@ const year = new Date().getFullYear();
       <h2>メディア</h2>
       <ul>
         <li><a href="/articles/">新着記事</a></li>
-        <li><a href="/shindan/">診断</a></li>
         <li><a href="/about/">サイトについて</a></li>
         <li><a href="/contact/">お問い合わせ</a></li>
         <li><a href="/privacy/">プライバシーポリシー</a></li>

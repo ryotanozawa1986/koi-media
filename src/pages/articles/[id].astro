@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import { getRelated, getPublishedArticles, isSampleArticle, pickRanking } from '../../lib/articles';
+import { getRelated, getPublishedArticles, pickRanking } from '../../lib/articles';
 import { getCategory } from '../../lib/categories';
 import { site } from '../../config/site';
 import { formatDate, isoDate } from '../../lib/format';
@@ -14,6 +14,7 @@ import RelatedArticles from '../../components/RelatedArticles.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import Toc from '../../components/Toc.astro';
 import { categories } from '../../data/categories';
+import CategoryIcon from '../../components/CategoryIcon.astro';
 
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
@@ -57,14 +58,12 @@ const showUpdated = updated && updated.getTime() !== article.data.publishedAt.ge
   <div class="wrap with-side">
     <article>
       <Breadcrumbs items={crumbs} />
-      {
-        isSampleArticle(article.id) && (
-          <p class="sample-banner">これは動作確認用のサンプル記事です。個人の鑑定ではなく、削除して差し替えられます。</p>
-        )
-      }
       <header class="article-head">
         <p class="eyebrow">
-          <a href={categoryPath(category.id)}>{category.name}</a>
+          <a class="card-chip" data-cat={category.id} href={categoryPath(category.id)}>
+            <CategoryIcon id={category.id} size={16} />
+            {category.name}
+          </a>
         </p>
         <h1>{article.data.title}</h1>
         <p class="dek">{article.data.description}</p>

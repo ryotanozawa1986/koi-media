@@ -14,5 +14,6 @@ export default defineConfig({
   redirects: {
     '/rokusei/': '/category/rokusei-senjutsu/',
     '/kyusei/': '/category/kyusei-kigaku/',
+    '/shindan/': '/',
   },
 });

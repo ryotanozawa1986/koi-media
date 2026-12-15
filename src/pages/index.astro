@@ -3,7 +3,6 @@ import { categories } from '../data/categories';
 import {
   articlesInCategory,
   getPublishedArticles,
-  isSampleArticle,
   pickFeatured,
   pickRanking,
 } from '../lib/articles';
@@ -14,6 +13,9 @@ import { itemListLd, websiteLd } from '../lib/seo';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import HeroArt from '../components/HeroArt.astro';
+import SparkleDivider from '../components/SparkleDivider.astro';
 
 const articles = await getPublishedArticles();
 const featured = pickFeatured(articles);
@@ -30,36 +32,66 @@ const featuredCategory = featured ? getCategory(featured.data.category) : undefi
   jsonLd={[websiteLd(), itemListLd(articles, articlePath)]}
 >
   <div class="wrap">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero-text">
+        <p class="eyebrow">LOVE × FORTUNE</p>
+        <h1 id="home-title">恋愛と占いを、<br />占術ごとにやさしく読み解く。</h1>
+        <p class="lead">
+          四柱推命、六星占術、九星気学、星座、タロット、数秘術、動物占い、夢占い、血液型。あの人との相性も、自分の恋の癖も、占いをヒントにそっと見つめ直してみませんか。
+        </p>
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="/articles/">新着記事を読む</a>
+          <a class="btn btn-ghost" href="#category-heading">占術から探す</a>
+        </p>
+      </div>
+      <HeroArt />
+    </section>
+
+    <ul class="cat-chips" aria-label="占術">
+      {
+        categories.map((category) => (
+          <li>
+            <a href={categoryPath(category.id)} data-cat={category.id}>
+              <CategoryIcon id={category.id} size={22} />
+              <span>{category.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
     {
-      featured && featuredCategory ? (
-        <a class="hero" href={articlePath(featured.id)}>
-          <span class="hero-media">
-            <img
-              src={featured.data.thumbnail}
-              width="1200"
-              height="630"
-              alt={featured.data.thumbnailAlt}
-              fetchpriority="high"
-              decoding="async"
-            />
-            {isSampleArticle(featured.id) && <span class="badge">サンプル</span>}
-          </span>
-          <span>
-            <p class="eyebrow">{featuredCategory.name}</p>
-            <h1>{featured.data.title}</h1>
-            <p class="dek">{featured.data.description}</p>
-            <p class="meta">
-              <time datetime={isoDate(featured.data.publishedAt)}>{formatDate(featured.data.publishedAt)}</time>
-              <span class="more-label">続きを読む</span>
-            </p>
-          </span>
-        </a>
-      ) : (
-        <header class="page-hero">
-          <p class="eyebrow">{site.tagline}</p>
-          <h1>恋愛と占いを、占術ごとに読む。</h1>
-          <p class="lead">公開中の記事はまだありません。</p>
-        </header>
+      featured && featuredCategory && (
+        <section class="section" aria-labelledby="pickup-heading">
+          <div class="section-head">
+            <h2 id="pickup-heading">ピックアップ</h2>
+            <SparkleDivider />
+          </div>
+          <a class="hero" href={articlePath(featured.id)}>
+            <span class="hero-media">
+              <img
+                src={featured.data.thumbnail}
+                width="1200"
+                height="630"
+                alt={featured.data.thumbnailAlt}
+                fetchpriority="high"
+                decoding="async"
+              />
+            </span>
+            <span class="hero-body">
+              <span class="card-chip" data-cat={featuredCategory.id}>
+                <CategoryIcon id={featuredCategory.id} size={16} />
+                {featuredCategory.name}
+              </span>
+              <span class="hero-title">{featured.data.title}</span>
+              <span class="dek clamp-3">{featured.data.description}</span>
+              <span class="meta">
+                <time datetime={isoDate(featured.data.publishedAt)}>{formatDate(featured.data.publishedAt)}</time>
+                <span class="more-label">続きを読む</span>
+              </span>
+            </span>
+          </a>
+        </section>
       )
     }
 
@@ -68,7 +100,7 @@ const featuredCategory = featured ? getCategory(featured.data.category) : undefi
         <section class="section" aria-labelledby="ranking-heading">
           <div class="section-head">
             <h2 id="ranking-heading">人気の記事</h2>
-            <p>編集部が付けた順位です。</p>
+            <SparkleDivider />
           </div>
           <div class="rank-list">
             {ranking.map((article, index) => {
@@ -84,11 +116,12 @@ const featuredCategory = featured ? getCategory(featured.data.category) : undefi
                       loading="lazy"
                       decoding="async"
                     />
+                    <span class="rank-no">{index + 1}</span>
                   </span>
                   <span class="rank-body">
-                    <span class="rank-kicker">
-                      <span class="rank-no">{String(index + 1).padStart(2, '0')}</span>
-                      <span class="eyebrow">{category.name}</span>
+                    <span class="card-chip" data-cat={category.id}>
+                      <CategoryIcon id={category.id} size={15} />
+                      {category.name}
                     </span>
                     <span class="rank-title clamp-2">{article.data.title}</span>
                   </span>
@@ -119,13 +152,17 @@ const featuredCategory = featured ? getCategory(featured.data.category) : undefi
     <section class="section" aria-labelledby="category-heading">
       <div class="section-head">
         <h2 id="category-heading">占術から読む</h2>
+        <SparkleDivider />
       </div>
       <div class="panel-grid">
         {
           categories.map((category) => {
             const newest = articlesInCategory(articles, category.id)[0];
             return (
-              <a class="panel" href={categoryPath(category.id)}>
+              <a class="panel" href={categoryPath(category.id)} data-cat={category.id}>
+                <span class="panel-icon">
+                  <CategoryIcon id={category.id} size={34} />
+                </span>
                 <h3>{category.name}</h3>
                 <p class="lead clamp-3">{category.lead}</p>
                 {newest && <p class="latest clamp-2">{newest.data.title}</p>}

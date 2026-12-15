@@ -10,6 +10,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import FaqList from './FaqList.astro';
 import type { CategoryGuide } from '../data/category-guides';
 import Pagination from './Pagination.astro';
+import CategoryIcon from './CategoryIcon.astro';
 
 interface Props {
   title: string;
@@ -56,9 +57,12 @@ const next = page < totalPages ? hrefForPage(basePath, page + 1) : undefined;
   <div class="wrap with-side">
     <div>
       <Breadcrumbs items={crumbs} />
-      <header class="page-hero">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+      <header class="page-hero page-hero--banner" data-cat={currentCategoryId}>
+        {currentCategoryId && <CategoryIcon class="banner-icon" id={currentCategoryId} size={56} />}
+        <div>
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h1>{title}</h1>
+        </div>
       </header>
       {
         paragraphs.length > 0 && (

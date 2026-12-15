@@ -1,5 +1,7 @@
-# 削除したサンプル記事を公開中の同カテゴリ記事へ（トレイリングスラッシュ有無の両方）
+# 旧URLの転送（トレイリングスラッシュ有無の両方）
 /articles/sample-shichu-suimei-love    /articles/shichu-nikkan-love-types/    301!
 /articles/sample-shichu-suimei-love/   /articles/shichu-nikkan-love-types/    301!
 /articles/sample-rokusei-compatibility    /articles/rokusei-seijin-love-types/    301!
 /articles/sample-rokusei-compatibility/   /articles/rokusei-seijin-love-types/    301!
+/shindan    /    301!
+/shindan/   /    301!
