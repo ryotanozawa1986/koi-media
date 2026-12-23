@@ -18,6 +18,8 @@ const listed = paginate(articles, 1, site.postsPerPage);
 const title = `「${tag}」の記事`;
 const description = `「${tag}」のタグが付いた、恋愛と占いの記事一覧です。`;
 const path = tagPath(tag);
+// 記事が1本だけのタグページは薄いページなので noindex にし、サイトマップにも載せない（astro.config.ts）
+const noindex = articles.length <= 1;
 const crumbs = [
   { name: 'ホーム', href: '/' },
   { name: `「${tag}」`, href: path },
@@ -35,4 +37,5 @@ const crumbs = [
   basePath={path}
   emptyMessage="このタグの記事はありません。"
   jsonLd={[collectionLd(`「${tag}」の記事`, description, path)]}
+  noindex={noindex}
 />

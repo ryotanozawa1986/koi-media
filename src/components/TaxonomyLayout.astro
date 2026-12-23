@@ -28,6 +28,8 @@ interface Props {
   currentCategoryId?: string;
   /** カテゴリの1ページ目だけに出す長文ガイドとFAQ。 */
   guide?: CategoryGuide;
+  /** 記事が1本だけのタグページなど、検索結果に出したくないページで true。 */
+  noindex?: boolean;
 }
 
 const {
@@ -45,6 +47,7 @@ const {
   jsonLd = [],
   currentCategoryId,
   guide,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = page > 1 ? `${title}（${page}ページ目）` : title;
@@ -53,7 +56,7 @@ const prev = page > 1 ? hrefForPage(basePath, page - 1) : undefined;
 const next = page < totalPages ? hrefForPage(basePath, page + 1) : undefined;
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} prev={prev} next={next} jsonLd={jsonLd}>
+<BaseLayout title={pageTitle} description={pageDescription} prev={prev} next={next} jsonLd={jsonLd} noindex={noindex}>
   <div class="wrap with-side">
     <div>
       <Breadcrumbs items={crumbs} />

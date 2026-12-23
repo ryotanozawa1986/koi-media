@@ -10,6 +10,9 @@ import { readImageSize } from '../src/lib/image-size';
 const root = process.cwd();
 const articlesDir = path.join(root, 'src/content/articles');
 const errors: string[] = [];
+const warnings: string[] = [];
+
+const charLength = (value: string) => [...value].length;
 
 const forbiddenPublicText: { label: string; pattern: RegExp }[] = [
   { label: '会社の法人名（株式会社・有限会社・合同会社、運営会社の名称）', pattern: /株式会社|有限会社|合同会社|ギミックプラス|Gimmick|gm-plus/i },
@@ -122,6 +125,29 @@ for (const entry of fs.readdirSync(articlesDir, { withFileTypes: true })) {
     continue;
   }
 
+  // AIで記事を書くときのルール（CONTENT_GUIDE.md 11章）のうち、機械的に見られる項目。
+  // 既存記事や自動投稿を止めないよう、ここでは失敗にせず警告として表示する。
+  if (!data.draft) {
+    const warn: string[] = [];
+    if (data.sources.length === 0) warn.push('sources が空です。出典・参考の節が出ません。内容に合う信頼できる出典を入れてください');
+    const titleLen = charLength(data.title);
+    if (titleLen < 32 || titleLen > 45) warn.push(`title は32〜45文字が目安です（いま ${titleLen}文字）`);
+    const descLen = charLength(data.description);
+    if (descLen < 80 || descLen > 120) warn.push(`description は80〜120文字が目安です（いま ${descLen}文字）`);
+    if (data.tags.length < 3 || data.tags.length > 5) warn.push(`tags は3〜5個が目安です（いま ${data.tags.length}個）`);
+
+    const internal = new Set<string>();
+    for (const match of parsed.content.matchAll(/\]\((\/articles\/[^)#?\s]*)/g)) {
+      const target = match[1].replace(/^\/articles\//, '').replace(/\/$/, '');
+      if (target && target !== slug) internal.add(target);
+    }
+    if (internal.size < 2) warn.push(`本文からほかの記事へのリンクは2〜3本が目安です（いま ${internal.size}本）`);
+
+    if (warn.length > 0) {
+      warnings.push(`${entry.name}\n${warn.map((message) => `  - ${message}`).join('\n')}`);
+    }
+  }
+
   count += 1;
   const state = data.draft ? '非公開 draft: true' : '公開';
   console.log(`OK ${entry.name}（${state}）`);
@@ -149,3 +175,8 @@ if (errors.length > 0) {
 }
 
 console.log(`\n記事 ${count} 件を確認しました。`);
+
+if (warnings.length > 0) {
+  console.warn(`\n注意（ビルドは止めません）: AI記事ルールの目安から外れる記事が ${warnings.length} 件あります。CONTENT_GUIDE.md 11章を見てください。\n`);
+  console.warn(warnings.join('\n\n'));
+}

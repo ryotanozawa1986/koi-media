@@ -2,6 +2,7 @@
 title: "動物占いでモテる動物とは？12動物別の恋愛の魅力と選ばれる理由"
 description: "動物占い（個性心理学）で「モテる」と語られやすい動物の傾向と、12動物それぞれの恋愛での魅力を解説します。MOON・EARTH・SUNの3グループ別の惹かれ方や、自分の持ち味を活かすヒントも紹介します。"
 publishedAt: 2026-12-21
+updatedAt: 2026-12-23
 category: dobutsu-uranai
 tags:
   - "動物占い"
@@ -11,7 +12,11 @@ tags:
   - "12動物"
 thumbnail: /thumbnails/dobutsu-moteru-dobutsu.webp
 thumbnailAlt: "淡い水色の余白に小さな黄色い三日月と星、ハートの線画、小さな動物のシルエットを添えた記事見出し画像"
-sources: []
+sources:
+  - title: "動物占い - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/%E5%8B%95%E7%89%A9%E5%8D%A0%E3%81%84
+  - title: "動物キャラナビ占い | 集英社の美容総合メディア『MAQUIA（マキア）』公式サイト"
+    url: https://maquia.hpplus.jp/horoscope/doubutsu-uranai/
 draft: false
 faq:
   - q: "動物占いで「モテない動物」はありますか？"

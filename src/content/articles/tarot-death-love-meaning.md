@@ -2,6 +2,7 @@
 title: "タロット「死神」の恋愛での意味とは？正位置・逆位置と相手の気持ち"
 description: "タロット大アルカナ13番「死神」が恋愛占いで出たときの正位置・逆位置の意味を解説。相手の気持ち、片思い、交際中、復縁、相性ごとの読み方や、一緒に出たカードとの組み合わせも紹介します。"
 publishedAt: 2026-12-21
+updatedAt: 2026-12-23
 category: tarot
 tags:
   - "タロット"
@@ -14,7 +15,13 @@ tags:
   - "復縁"
 thumbnail: /thumbnails/tarot-death-love-meaning.webp
 thumbnailAlt: "生成り色の余白に、細い金の三日月と小さな白紙カードの線画、タロットの死神カードの恋愛記事タイトルを入れたサムネイル"
-sources: []
+sources:
+  - title: "大アルカナ - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/%E5%A4%A7%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%8A
+  - title: "Death (tarot card) - Wikipedia"
+    url: https://en.wikipedia.org/wiki/Death_(tarot_card)
+  - title: "Rider–Waite Tarot - Wikipedia"
+    url: https://en.wikipedia.org/wiki/Rider%E2%80%93Waite_Tarot
 draft: false
 faq:
   - q: "恋愛占いで「死神」の正位置が出たら、必ず別れることになりますか？"

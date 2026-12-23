@@ -2,6 +2,7 @@
 title: "六星占術の結婚運とは？婚期が来やすい運命周期と相性・2027年の見方"
 description: "六星占術で結婚運や婚期を読むときの基本を解説します。12の運命周期で結婚に向く年・慎重にしたい年、2027年に婚期が動きやすい星人、相性の見方まで整理しました。"
 publishedAt: 2026-12-23
+updatedAt: 2026-12-23
 category: rokusei-senjutsu
 tags:
   - "六星占術"
@@ -12,7 +13,13 @@ tags:
   - "2027年"
 thumbnail: /thumbnails/rokusei-kekkonun-konki.webp
 thumbnailAlt: "生成り色の余白に、細い金の三日月と弧を描く六つの小さな星、記事タイトルを重ねたサムネイル画像"
-sources: []
+sources:
+  - title: "六星占術 - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/%E5%85%AD%E6%98%9F%E5%8D%A0%E8%A1%93
+  - title: "六星占術入門 | 細木数子事務所公式ホームページ"
+    url: https://officehosoki.com/beginners_guide/
+  - title: "六星占術でわかる 星人別・恋愛傾向完全ガイド | 細木数子・細木かおり 六星占術 公式"
+    url: https://www.6sei.net/feature/fortune/81
 draft: false
 faq:
   - q: "六星占術でいちばん結婚に向いている運命周期はどれですか？"

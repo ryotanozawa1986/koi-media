@@ -2,6 +2,7 @@
 title: "血液型別の冷めたサインとは？A型〜AB型の別れの前兆と対処法"
 description: "A型・B型・O型・AB型それぞれの「冷めたサイン」と別れの前兆を、血液型占いで語られる傾向から解説します。ただの忙しさや疲れとの見分け方、不安になったときの向き合い方もまとめました。"
 publishedAt: 2026-12-20
+updatedAt: 2026-12-23
 category: ketsuekigata
 tags:
   - "血液型"
@@ -13,7 +14,13 @@ tags:
   - "AB型"
 thumbnail: /thumbnails/ketsuekigata-sameta-sign.webp
 thumbnailAlt: "淡いピンクとラベンダーの水彩の空に、右側に小さな満月と重なる二つの円、左側の余白に記事タイトルを置いた画像"
-sources: []
+sources:
+  - title: "血液型性格分類 - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/%E8%A1%80%E6%B6%B2%E5%9E%8B%E6%80%A7%E6%A0%BC%E5%88%86%E9%A1%9E
+  - title: "ABO式血液型 - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/ABO%E5%BC%8F%E8%A1%80%E6%B6%B2%E5%9E%8B
+  - title: "血液型と性格の無関連性――日本と米国の大規模社会調査を用いた実証的論拠――（心理学研究）"
+    url: https://www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_article/-char/ja/
 draft: false
 faq:
   - q: "血液型だけで相手が冷めたかどうか判断できますか？"

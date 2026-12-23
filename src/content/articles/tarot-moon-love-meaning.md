@@ -2,6 +2,7 @@
 title: "タロット「月」の恋愛での意味とは？正位置・逆位置と相手の気持ち"
 description: "タロット大アルカナ18番「月」が恋愛占いで出たときの正位置・逆位置の意味を解説。相手の気持ち、片思い、交際中、復縁、相性ごとの読み方や、一緒に出たカードとの組み合わせも紹介します。"
 publishedAt: 2026-12-23
+updatedAt: 2026-12-23
 category: tarot
 tags:
   - "タロット"
@@ -14,7 +15,13 @@ tags:
   - "復縁"
 thumbnail: /thumbnails/tarot-moon-love-meaning.webp
 thumbnailAlt: "淡いピンクからラベンダーへ溶ける水彩の空の右側に、小さな満月と白いカードの輪郭を添えた画像"
-sources: []
+sources:
+  - title: "大アルカナ - Wikipedia"
+    url: https://ja.wikipedia.org/wiki/%E5%A4%A7%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%8A
+  - title: "The Moon (tarot card) - Wikipedia"
+    url: https://en.wikipedia.org/wiki/The_Moon_(tarot_card)
+  - title: "Rider–Waite Tarot - Wikipedia"
+    url: https://en.wikipedia.org/wiki/Rider%E2%80%93Waite_Tarot
 draft: false
 faq:
   - q: "恋愛占いで「月」の正位置が出たら、浮気や嘘があるという意味ですか？"
